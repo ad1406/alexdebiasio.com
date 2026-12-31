@@ -1,0 +1,84 @@
+@font-face { font-family: "Albert Sans"; src: url(fonts/albert-sans-latin-400-normal.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/albert-sans-latin-400-italic.woff2); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url(fonts/albert-sans-latin-600-normal.woff2); font-weight: 600; font-display: swap; }
+
+/* Colors follow the visitor's device. */
+:root {
+  color-scheme: light dark;
+  --text: #2a2033;
+  --open: #f6f9f7;
+  --joined: #d9d3e3;
+  --wide: url(wide.svg);
+  --narrow: url(narrow.svg);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ece7f1;
+    --open: #141118;
+    --joined: #2b2437;
+    --wide: url(wide-dark.svg);
+    --narrow: url(narrow-dark.svg);
+  }
+}
+
+/* --u is one square of the background. Everything is measured in it, so the text and the shapes always line up. */
+html { background: var(--joined); }
+body { margin: 0; container-type: inline-size; }
+main {
+  --u: min(100cqw / 63, 22px);
+  position: relative;
+  box-sizing: border-box;
+  min-height: max(calc(70 * var(--u)), 100vh);
+  padding-top: calc(51.4 * var(--u));
+  background: var(--open) var(--wide) top center / calc(147 * var(--u)) auto no-repeat;
+  color: var(--text);
+  font: calc(1.23 * var(--u)) / 1.3 "Albert Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, p { margin: 0; }
+h1, .math, .music { position: absolute; text-wrap: balance; }
+h1 { top: calc(4.2 * var(--u)); font-size: calc(2.77 * var(--u)); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
+.music { text-align: right; }
+
+/* The two sides, measured from the middle of the page. */
+h1, .math { left: calc(50% - var(--x) * var(--u)); }
+.music { right: calc(50% - var(--x) * var(--u)); }
+h1 { --x: 26.5; }
+.math.one { top: calc(8.8 * var(--u)); --x: 26.5; }
+.music.one { top: calc(9.7 * var(--u)); --x: 24.5; }
+.math.two { top: calc(15.6 * var(--u)); --x: 16.9; }
+.music.two { top: calc(18.4 * var(--u)); --x: 14.1; max-width: 24em; }
+.math.three { top: calc(23.4 * var(--u)); --x: 9.7; max-width: 11em; }
+.music.three { top: calc(27.4 * var(--u)); --x: 7.6; max-width: 10em; }
+
+.both { width: calc(36.5 * var(--u)); margin: 0 auto; padding-bottom: calc(5 * var(--u)); line-height: 1.42; }
+.both p:first-child { margin-bottom: 0.8em; font-size: calc(1.45 * var(--u)); font-weight: 600; line-height: 1.35; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 3px; }
+a:focus-visible { outline: 2px solid; outline-offset: 3px; }
+
+/* Phones: the two sides become borders until the text ends. */
+@container (max-width: 760px) {
+  main {
+    --u: calc(100cqw / 23);
+    min-height: max(calc(88 * var(--u)), 100vh);
+    padding-top: calc(62 * var(--u));
+    background-image: var(--narrow);
+    background-size: 100% auto;
+    font-size: calc(1.127 * var(--u));
+  }
+  h1 { top: calc(2.2 * var(--u)); font-size: calc(1.89 * var(--u)); }
+  h1, .math.one, .music.one { --x: 8.4; }
+  .math.two, .music.two { --x: 7.9; }
+  .math.three, .music.three { --x: 7.4; }
+  .math, .music, .music.two, .math.three, .music.three { max-width: 15em; }
+  .math.one { top: calc(7.6 * var(--u)); }
+  .music.one { top: calc(13 * var(--u)); }
+  .math.two { top: calc(19.4 * var(--u)); }
+  .music.two { top: calc(24.4 * var(--u)); }
+  .math.three { top: calc(32.4 * var(--u)); }
+  .music.three { top: calc(37.4 * var(--u)); }
+  .both { width: auto; margin: 0 calc(2.6 * var(--u)); font-size: calc(1.06 * var(--u)); }
+  .both p:first-child { font-size: calc(1.2 * var(--u)); }
+}

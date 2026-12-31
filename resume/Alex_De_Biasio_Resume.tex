@@ -1,0 +1,79 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[top=0.5in,bottom=0.5in,left=0.6in,right=0.6in]{geometry}
+\usepackage{charter}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdftitle={Alexander De Biasio, Resume},pdfauthor={Alexander De Biasio}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.1em,label=\textbullet,itemsep=1pt,topsep=1.5pt,parsep=0pt,partopsep=0pt}
+
+% \section*-style heading with a rule under it
+\newcommand{\heading}[1]{\vspace{7pt}{\bfseries\scshape #1}\\[-9pt]\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+% \place{organization}{location}
+\newcommand{\place}[2]{\textbf{#1}\hfill #2\par}
+% \role{title}{dates}
+\newcommand{\role}[2]{\textit{#1}\hfill #2\par}
+
+\begin{document}
+\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+
+\begin{center}
+  {\LARGE\bfseries Alexander De Biasio}\\[3pt]
+  Hillsdale, NJ~~\textperiodcentered~~\href{mailto:ad28@williams.edu}{ad28@williams.edu}~~\textperiodcentered~~\href{https://alexdebiasio.com}{alexdebiasio.com}
+\end{center}
+\vspace{-8pt}
+
+\heading{Education}
+\place{Williams College}{Williamstown, MA}
+\role{B.A. in Mathematics}{Expected June 2028}
+Cumulative GPA: 3.85/4.00~~\textperiodcentered~~Mathematics GPA: 4.00/4.00~~\textperiodcentered~~Dean's List every semester\par
+\begin{itemize}
+  \item Passed actuarial Exam P (Probability) in July 2026
+  \item Relevant coursework: Probability, Statistics \& Data Analysis, Topology, Galois Theory, Algebraic Number Theory, Commutative Algebra, Harmonic Analysis, Algorithm Design \& Analysis, Distributed Systems, and in Spring 2027, Functional Analysis and Arithmetic Combinatorics
+  \item Presented proofs at the chalkboard for 20 minutes every other week in Galois Theory
+\end{itemize}
+
+\heading{Experience}
+\place{Russell Research}{East Rutherford, NJ}
+\role{Summer Intern}{Summer 2024, Summer 2025}
+\begin{itemize}
+  \item Trained models from scratch in Python and PyTorch to identify characteristics of survey questions, compared convolutional and recurrent networks, and explored graph-based approaches.
+  \item Looked into duplicate survey questions so that the same question wouldn't end up in both the training and validation data, and explained the models' results and limitations when handing off the work.
+  \item Contributed to a C\#/.NET pipeline that turns market research surveys from XML, JSON, and Word documents into a format that is more predictable and easier to work with.
+\end{itemize}
+\vspace{5pt}
+\place{Williams College}{Williamstown, MA}
+\role{Mathematics Teaching Assistant}{Fall 2025, Fall 2026, Spring 2027}
+\begin{itemize}
+  \item Partial Differential Equations (Spring 2027, 5 hours a week): upcoming.
+  \item Topology (Fall 2026, 10 hours a week): held help hours and graded for 19 students as the only TA.
+  \item Abstract Algebra (Fall 2025, 10 hours a week): held weekly office hours, graded proofs for 25 students, and made an Excel spreadsheet that anonymized the grading, calculated scores, and generated feedback.
+\end{itemize}
+\vspace{3pt}
+\role{Number Theory Research Assistant}{Spring 2026}
+\begin{itemize}
+  \item Worked with a classmate under Prof.\ Allison Pacelli to explain the patterns that appear in modular multiplication circles, and to prove results that connect them to epicycloids and hypocycloids.
+  \item Drafted a paper, and presented at the Hudson River Undergraduate Mathematics Conference in April 2026.
+\end{itemize}
+
+\vspace{3pt}
+\role{Collaborative Pianist}{Fall 2024--Present}
+\begin{itemize}
+  \item Played more than 50 pieces as a paid accompanist for student lessons, senior recitals, and chamber choir (three semesters, including Spring 2027).
+  \item Accompanist for the opera workshop every January: \textit{Faust}, Act 5 (2025), all of \textit{Gianni Schicchi} (2026), and \textit{The Marriage of Figaro}, Acts 1 and 2 (upcoming, 2027).
+\end{itemize}
+
+\heading{Projects}
+\begin{itemize}
+  \item \textbf{Synchron} (Fall 2026): made a distributed speaker with a Java server that lets the phones in a room play sound together, using chirps to measure each phone's delay. Tried it in class with up to 18 devices.
+  \item \textbf{Delta delays at JFK} (Fall 2026, with a partner): used R to study how weather and time of day relate to delays for 30,460 flights. On the 18 days with thunder, the mean daily delay was 36 minutes (95\% confidence interval: 26 to 47), compared with 12 minutes on other days.
+\end{itemize}
+
+\heading{Skills \& Activities}
+\textbf{Technical:} Python, PyTorch, Java, C\#/.NET, C, R, Excel, LaTeX\par
+\textbf{Languages:} English (native), Italian (fluent)\par
+\textbf{Activities:} Math club, book club, Latin music ensemble, climbing, hiking, board games
+
+\end{document}
